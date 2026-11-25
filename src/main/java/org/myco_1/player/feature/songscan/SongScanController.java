@@ -14,7 +14,7 @@ import java.util.List;
 @RequestMapping(path = "api/scan", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 public class SongScanController {
-    private final SongScanService songScanService;
+    private final SongScanClientService songScanService;
 
     @PostMapping("")
     public ResponseEntity<List<SongResponse>> scanLibrary() {

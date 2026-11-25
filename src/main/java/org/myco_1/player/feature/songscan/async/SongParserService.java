@@ -1,4 +1,4 @@
-package org.myco_1.player.feature.songscan;
+package org.myco_1.player.feature.songscan.async;
 
 import lombok.extern.slf4j.Slf4j;
 import org.apache.tika.io.TikaInputStream;
@@ -8,10 +8,15 @@ import org.apache.tika.metadata.XMPDM;
 import org.apache.tika.parser.AutoDetectParser;
 import org.apache.tika.parser.ParseContext;
 import org.apache.tika.sax.BodyContentHandler;
+import org.jspecify.annotations.Nullable;
+import org.myco_1.player.feature.song.SongEntity;
+import org.myco_1.player.feature.songscan.async.dto.SongParserResult;
 import org.myco_1.player.feature.songscan.dto.SongInfo;
 import org.springframework.stereotype.Service;
 
-import java.nio.file.Path;
+import java.io.File;
+import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -25,7 +30,10 @@ public class SongParserService {
         this.parser = new AutoDetectParser();
     }
 
-    public final Optional<SongInfo> parse(Path file) {
+    public final SongParserResult parse(File file, Instant importStartedAt, String relativePath) {
+        SongInfo songInfo = null;
+        List<byte[]> images = new ArrayList<>();
+
         try {
             Metadata metadata = new Metadata();
 
@@ -34,16 +42,27 @@ public class SongParserService {
                         stream,
                         new BodyContentHandler(-1),
                         metadata,
-                        new ParseContext()
+                        ImageExtractor.getParseContext(images)
                 );
             }
 
-            return Optional.of(mapMetadataToSongInfo(metadata));
+            songInfo = mapMetadataToSongInfo(metadata);
 
         } catch (Exception e) {
             log.warn("Unable to parse file: {}", file, e);
-            return Optional.empty();
         }
+
+        SongEntity songEntity = createSongEntity(file, importStartedAt, relativePath, songInfo);
+        byte[] image = null;
+        if (!images.isEmpty()) {
+            image = images.getFirst();
+        }
+        return new SongParserResult(
+                songEntity,
+                Optional.ofNullable(image),
+                Optional.empty(),
+                Optional.empty()
+        );
     }
 
     public SongInfo mapMetadataToSongInfo(Metadata metadata) {
@@ -96,5 +115,17 @@ public class SongParserService {
         } catch (NumberFormatException e) {
             return null;
         }
+    }
+
+    private SongEntity createSongEntity(File file, Instant createdAt, String relativePath, @Nullable SongInfo songInfo) {
+        return new SongEntity(
+                relativePath,
+                file.getName(),
+                file.length(),
+                createdAt,
+                null,
+                null,
+                songInfo
+        );
     }
 }

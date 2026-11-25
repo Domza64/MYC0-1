@@ -195,3 +195,14 @@ CREATE TABLE song_play_record -- TODO: Create Indexes?
             REFERENCES users (id)
             ON DELETE CASCADE
 );
+
+CREATE TABLE song_scan
+(
+    id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    status      VARCHAR(24) NOT NULL,
+    started_at  TIMESTAMPTZ NOT NULL,
+    finished_at TIMESTAMPTZ
+);
+
+CREATE UNIQUE INDEX only_one_in_progress
+    ON song_scan (status) WHERE status = 'IN_PROGRESS';

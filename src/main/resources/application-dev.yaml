@@ -11,3 +11,5 @@ spring:
 app:
   music:
     directory: "./music"
+  data:
+    directory: "./data"

@@ -47,15 +47,15 @@ public interface SongRepository extends JpaRepository<SongEntity, Long> {
     List<SongEntity> findByPlayHistory(Long userId, int limit);
 
     @Query(value = """
-        SELECT *
-        FROM songs
-        WHERE search_text ILIKE '%' || :query || '%'
-        ORDER BY
-            CASE
-                WHEN search_text ILIKE :query || '%' THEN 0
-                ELSE 1
-            END
-        LIMIT :limit
-        """, nativeQuery = true)
+            SELECT *
+            FROM songs
+            WHERE search_text ILIKE '%' || :query || '%'
+            ORDER BY
+                CASE
+                    WHEN search_text ILIKE :query || '%' THEN 0
+                    ELSE 1
+                END
+            LIMIT :limit
+            """, nativeQuery = true)
     List<SimpleSongView> autocomplete(String query, int limit);
 }

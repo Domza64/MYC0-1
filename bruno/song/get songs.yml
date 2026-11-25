@@ -5,7 +5,14 @@ info:
 
 http:
   method: GET
-  url: "{{host}}/api/songs"
+  url: "{{host}}/api/songs?size=1&page=0"
+  params:
+    - name: size
+      value: "1"
+      type: query
+    - name: page
+      value: "0"
+      type: query
   auth: inherit
 
 settings:
