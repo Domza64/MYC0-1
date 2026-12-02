@@ -3,7 +3,7 @@ package org.myco_1.player.feature.album;
 import lombok.RequiredArgsConstructor;
 import org.myco_1.player.exception.ResourceNotFoundException;
 import org.myco_1.player.feature.album.dto.AlbumResponse;
-import org.myco_1.player.feature.song.SongRepository;
+import org.myco_1.player.feature.song.repository.SongRepository;
 import org.myco_1.player.feature.song.dto.SongResponse;
 import org.springframework.stereotype.Service;
 
@@ -22,10 +22,10 @@ public class AlbumService {
                 .toList();
     }
 
-    public List<SongResponse> getAlbumSongs(Long albumId) {
+    public List<SongResponse> getAlbumSongs(Long userId, Long albumId) {
         getAlbumEntity(albumId); // Throws error if album doesn't exist
 
-        return songRepository.findByAlbum(albumId)
+        return songRepository.findByAlbum(userId, albumId)
                 .stream()
                 .map(SongResponse::from)
                 .toList();

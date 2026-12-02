@@ -1,4 +1,4 @@
-package org.myco_1.player.feature.song;
+package org.myco_1.player.feature.song.entity;
 
 import jakarta.persistence.*;
 import lombok.*;

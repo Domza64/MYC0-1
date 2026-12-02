@@ -1,6 +1,8 @@
 package org.myco_1.player.feature.song;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.myco_1.player.feature.song.dto.SongRateRequest;
 import org.myco_1.player.feature.song.dto.SongResponse;
 import org.myco_1.player.security.MycoUserDetails;
 import org.springframework.data.domain.Pageable;
@@ -16,10 +18,14 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SongController {
     private final SongService songService;
+    private final SongRateService songRateService;
 
     @GetMapping("")
-    public ResponseEntity<List<SongResponse>> getSongs(Pageable pageable) {
-        List<SongResponse> data = songService.getSongs(pageable);
+    public ResponseEntity<List<SongResponse>> getSongs(
+            @AuthenticationPrincipal MycoUserDetails user,
+            Pageable pageable
+    ) {
+        List<SongResponse> data = songService.getSongs(user.getUserId(), pageable);
         return ResponseEntity.ok(data);
     }
 
@@ -30,5 +36,14 @@ public class SongController {
     ) {
         List<SongResponse> data = songService.getPlayHistory(user.getUserId(), limit);
         return ResponseEntity.ok(data);
+    }
+
+    @PutMapping("/rating")
+    public ResponseEntity<Void> updateSongRating(
+            @AuthenticationPrincipal MycoUserDetails user,
+            @RequestBody @Valid SongRateRequest request
+    ) {
+        songRateService.rateSong(user.getUserId(), request);
+        return ResponseEntity.accepted().build();
     }
 }

@@ -178,6 +178,29 @@ CREATE TABLE playlists_songs -- TODO: Create Indexes?
         CHECK (position >= 0)
 );
 
+CREATE TABLE song_rates
+(
+    song_id BIGINT  NOT NULL,
+    user_id BIGINT  NOT NULL,
+    rate    INTEGER NOT NULL,
+
+    CONSTRAINT pk_song_rates
+        PRIMARY KEY (user_id, song_id),
+
+    CONSTRAINT fk_song_rate_user
+        FOREIGN KEY (user_id)
+            REFERENCES users (id)
+            ON DELETE CASCADE,
+
+    CONSTRAINT fk_song_rate_song
+        FOREIGN KEY (song_id)
+            REFERENCES songs (id)
+            ON DELETE CASCADE,
+
+    CONSTRAINT chk_song_rate_range
+        CHECK (rate BETWEEN 0 AND 5)
+);
+
 CREATE TABLE song_play_record -- TODO: Create Indexes?
 (
     id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

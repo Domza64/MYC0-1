@@ -1,7 +1,7 @@
 package org.myco_1.player.feature.song.dto;
 
 import org.jspecify.annotations.Nullable;
-import org.myco_1.player.feature.song.SongEntity;
+import org.myco_1.player.feature.song.entity.SongEntity;
 
 import java.util.List;
 
@@ -14,19 +14,36 @@ public record SongResponse(
     @Nullable Integer duration,
     String filePath,
     String fileName,
-    Long fileSize
+    Long fileSize,
+    int rating
 ) {
-    public static SongResponse from(SongEntity songEntity) {
+    public static SongResponse from(SongWithRatingView song) {
         return new SongResponse(
-                songEntity.getId(),
-                songEntity.getTitle(),
-                songEntity.getGenres(),
-                songEntity.getYear(),
-                songEntity.getImage(),
-                songEntity.getDuration(),
-                songEntity.getFilePath(),
-                songEntity.getFileName(),
-                songEntity.getFileSize()
+                song.getId(),
+                song.getTitle(),
+                song.getGenres(),
+                song.getYear(),
+                song.getImage(),
+                song.getDuration(),
+                song.getFilePath(),
+                song.getFileName(),
+                song.getFileSize(),
+                song.getRating()
+        );
+    }
+
+    public static SongResponse from(SongEntity song, Integer rating) {
+        return new SongResponse(
+                song.getId(),
+                song.getTitle(),
+                song.getGenres(),
+                song.getYear(),
+                song.getImage(),
+                song.getDuration(),
+                song.getFilePath(),
+                song.getFileName(),
+                song.getFileSize(),
+                rating
         );
     }
 }

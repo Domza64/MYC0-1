@@ -1,0 +1,23 @@
+info:
+  name: rate song
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{host}}/api/songs/rating"
+  body:
+    type: json
+    data: |-
+      {
+        "songId": 1,
+        "rate": 5
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -3,8 +3,10 @@ package org.myco_1.player.feature.album;
 import lombok.RequiredArgsConstructor;
 import org.myco_1.player.feature.album.dto.AlbumResponse;
 import org.myco_1.player.feature.song.dto.SongResponse;
+import org.myco_1.player.security.MycoUserDetails;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,9 +28,10 @@ public class AlbumController {
 
     @GetMapping("/{albumId}/songs")
     public ResponseEntity<List<SongResponse>> getAlbumSongs(
+            @AuthenticationPrincipal MycoUserDetails user,
             @PathVariable Long albumId
     ) {
-        List<SongResponse> data = albumService.getAlbumSongs(albumId);
+        List<SongResponse> data = albumService.getAlbumSongs(user.getUserId(), albumId);
         return ResponseEntity.ok(data);
     }
 

@@ -2,8 +2,10 @@ package org.myco_1.player.feature.folder;
 
 import lombok.RequiredArgsConstructor;
 import org.myco_1.player.feature.song.dto.SongResponse;
+import org.myco_1.player.security.MycoUserDetails;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -27,9 +29,10 @@ public class FolderController {
 
     @GetMapping({"/songs/", "/songs/{folderId}"})
     public ResponseEntity<List<SongResponse>> getSongs(
+            @AuthenticationPrincipal MycoUserDetails user,
             @PathVariable(required = false) Long folderId
     ) {
-        List<SongResponse> data = folderService.getSongs(folderId);
+        List<SongResponse> data = folderService.getSongs(user.getUserId(), folderId);
         return ResponseEntity.ok(data);
     }
 }

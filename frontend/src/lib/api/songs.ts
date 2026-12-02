@@ -19,15 +19,15 @@ export const songsApi = {
   /**
    * Rate song.
    * @param {number} songId - Id of a song
-   * @param {number} rate - Rate from 1 - 5
+   * @param {number} rate - Rate from 0 - 5
    * @returns {Promise<void>} - An empty promise :)
    * @exmaple
    * await songsApi.rateSong(1, 2);
    */
   rateSong: (songId: number, rate: number): Promise<void> =>
-    apiRequest<void>(`/songs/${songId}/rating`, {
+    apiRequest<void>(`/songs/rating`, {
       method: "PUT",
-      body: JSON.stringify({ rate: rate }),
+      body: JSON.stringify({ rate: rate, songId: songId }),
     }),
 
   /**

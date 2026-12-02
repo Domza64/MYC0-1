@@ -5,7 +5,7 @@ import org.myco_1.player.feature.album.AlbumRepository;
 import org.myco_1.player.feature.album.dto.SimpleAlbumView;
 import org.myco_1.player.feature.author.AuthorRepository;
 import org.myco_1.player.feature.author.AuthorResponse;
-import org.myco_1.player.feature.song.SongRepository;
+import org.myco_1.player.feature.song.repository.SongRepository;
 import org.myco_1.player.feature.song.dto.SimpleSongView;
 import org.springframework.stereotype.Service;
 

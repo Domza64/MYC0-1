@@ -7,7 +7,7 @@ import org.myco_1.player.feature.playlist.dto.AddSongsRequest;
 import org.myco_1.player.feature.playlist.dto.AddSongsResponse;
 import org.myco_1.player.feature.playlist.dto.PlaylistCreateRequest;
 import org.myco_1.player.feature.playlist.dto.PlaylistUpdateRequest;
-import org.myco_1.player.feature.song.SongRepository;
+import org.myco_1.player.feature.song.repository.SongRepository;
 import org.myco_1.player.feature.song.dto.SongResponse;
 import org.myco_1.player.feature.user.UserEntity;
 import org.myco_1.player.feature.user.UserService;
@@ -49,7 +49,7 @@ public class PlaylistService {
         PlaylistEntity playlist = getPlaylistEntity(playlistId);
         checkPlaylistAccess(user, playlist);
 
-        return songRepository.findByPlaylist(playlistId)
+        return songRepository.findByPlaylist(user.getUserId(), playlistId)
                 .stream()
                 .map(SongResponse::from)
                 .toList();

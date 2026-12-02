@@ -117,7 +117,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(new ErrorResponse(
                         HttpStatus.INTERNAL_SERVER_ERROR.value(),
-                        ex.getMessage(),
+                        "Unexpected error. Please check server logs for more info.",
                         path,
                         "INTERNAL_SERVER_ERROR",
                         Instant.now()

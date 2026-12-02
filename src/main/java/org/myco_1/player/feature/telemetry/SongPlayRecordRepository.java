@@ -1,6 +1,6 @@
 package org.myco_1.player.feature.telemetry;
 
-import org.myco_1.player.feature.song.SongEntity;
+import org.myco_1.player.feature.song.entity.SongEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
