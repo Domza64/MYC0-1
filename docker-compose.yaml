@@ -9,7 +9,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql
     environment:
-      POSTGRES_DB: myco
+      POSTGRES_DB: myco_db
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
   nginx:

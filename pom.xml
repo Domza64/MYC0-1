@@ -127,10 +127,20 @@
 					<to>
 						<image>ghcr.io/domza64/myco</image>
 						<tags>
-							<tag>latest</tag>
 							<tag>${project.version}</tag>
 						</tags>
 					</to>
+
+					<extraDirectories>
+						<paths>
+							<path>
+								<from>
+									${project.basedir}/frontend/dist
+								</from>
+								<into>/app/classes/static</into>
+							</path>
+						</paths>
+					</extraDirectories>
 				</configuration>
 			</plugin>
 			<plugin>

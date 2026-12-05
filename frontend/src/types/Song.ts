@@ -52,4 +52,24 @@ export class Song {
     }
     return `${this.author.name} - ${this.title}`;
   }
+
+  toJSON(): any {
+    return {
+      id: this.id,
+      title: this.title,
+      author: this.author,
+      album: this.album,
+      genres: this.genres,
+      year: this.year,
+      filePath: this.filePath,
+      fileName: this.fileName,
+      folderId: this.folderId,
+      duration: this.duration,
+      fileSize: this.fileSize,
+      fileFormat: this.fileFormat,
+      image: this.image,
+      playCount: this.playCount,
+      lastPlayed: this.lastPlayed,
+    };
+  }
 }

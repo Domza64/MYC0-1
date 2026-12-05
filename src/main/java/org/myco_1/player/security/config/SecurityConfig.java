@@ -2,6 +2,7 @@ package org.myco_1.player.security.config;
 
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import org.myco_1.player.spa.SpaController;
 import org.springframework.boot.web.servlet.ServletListenerRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -34,6 +35,7 @@ public class SecurityConfig {
                                 "/api/users/**",
                                 "/api/scan"
                         ).hasRole("ADMIN")
+                        .requestMatchers(SpaController.PUBLIC_ROUTES).permitAll()
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session

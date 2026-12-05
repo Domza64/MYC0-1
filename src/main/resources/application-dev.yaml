@@ -4,7 +4,7 @@ logging:
 
 spring:
   datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/myco}
+    url: jdbc:postgresql://localhost:5432/myco_db
     username: ${DATABASE_USER:user}
     password: ${DATABASE_PASSWORD:password}
 
