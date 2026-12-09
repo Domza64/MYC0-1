@@ -3,7 +3,7 @@ import PlaylistCard from "../components/ui/cards/PlaylistCard";
 import type { Playlist } from "../types/data";
 import { playlistsApi } from "../lib/api/playlists";
 import toast from "react-hot-toast";
-import { useModal } from "../contexts/ModalContext";
+import { useModal } from "../hooks/useModal";
 import CreatePlaylistForm from "../components/ui/modals/CreatePlaylistForm";
 
 export default function PlaylistsPage() {
@@ -39,7 +39,7 @@ export default function PlaylistsPage() {
               <CreatePlaylistForm
                 onSuccess={handleSuccess}
                 onCancel={closeModal}
-              />
+              />,
             );
           }}
           className="group flex flex-col items-center backdrop-blur-md transition-all duration-300"

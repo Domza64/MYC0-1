@@ -1,5 +1,5 @@
 import { RiMenu2Fill } from "react-icons/ri";
-import { useAuth } from "../../contexts/AuthContext";
+import { useAuth } from "../../hooks/useAuth";
 import { Link } from "react-router-dom";
 import SearchBar from "../ui/SearchBar";
 import { FaUser } from "react-icons/fa6";

@@ -9,7 +9,7 @@ import { songsApi } from "../lib/api/songs";
 import { FaPlay } from "react-icons/fa6";
 import Button from "../components/ui/buttons/Button";
 import { MdOutlineQueueMusic } from "react-icons/md";
-import { usePlayer } from "../contexts/PlayerContext";
+import { usePlayer } from "../hooks/usePlayer";
 import SongRow from "../components/ui/cards/SongRow";
 
 export default function AuthorPage() {

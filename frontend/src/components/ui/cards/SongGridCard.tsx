@@ -1,5 +1,5 @@
 import { FaItunesNote } from "react-icons/fa6";
-import { usePlayer } from "../../../contexts/PlayerContext";
+import { usePlayer } from "../../../hooks/usePlayer";
 import type { Song } from "../../../types/Song";
 import SongDropdownMenu, { type MenuAction } from "./SongDropdownMenu";
 

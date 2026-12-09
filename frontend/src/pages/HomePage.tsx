@@ -1,7 +1,7 @@
 import type { Playlist } from "../types/data";
 import HorizontalScrollSection from "../components/layout/HorizontalScrollSection";
 import PlaylistCard from "../components/ui/cards/PlaylistCard";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "../hooks/useAuth";
 import { useEffect, useState } from "react";
 import { playlistsApi } from "../lib/api/playlists";
 import { recommendationsApi } from "../lib/api/recommendations";

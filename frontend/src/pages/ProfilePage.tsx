@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "../hooks/useAuth";
 import { MdModeEditOutline } from "react-icons/md";
 import { usersApi } from "../lib/api/users";
 import toast from "react-hot-toast";

@@ -5,6 +5,7 @@ const API_BASE = "/api";
 type RequestOptions = RequestInit & {
   showToastError?: boolean;
   toastSuccessMessage?: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   onSuccess?: (data: any) => void;
 };
 
@@ -36,6 +37,7 @@ type RequestOptions = RequestInit & {
  *   converter: (data) => new Song(data)
  * });
  */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function apiRequest<T = any, R = T>(
   endpoint: string,
   options: RequestOptions & { converter?: (data: T) => R } = {},
@@ -55,8 +57,7 @@ export async function apiRequest<T = any, R = T>(
 
     if (!res.ok) {
       const errorData = await res.json().catch(() => ({}));
-      const message =
-        errorData.message || `Error ${res.status}`;
+      const message = errorData.message || `Error ${res.status}`;
 
       if (showToastError) {
         toast.error(
@@ -81,6 +82,7 @@ export async function apiRequest<T = any, R = T>(
     }
 
     return result as R;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (err: any) {
     const message: string = err.message;
     if (showToastError && !message.startsWith("HTTP_")) {
