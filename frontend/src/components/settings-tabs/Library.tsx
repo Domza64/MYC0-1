@@ -20,7 +20,7 @@ export default function Library() {
       if (!response.ok) throw new Error("Scan failed");
 
       toast("Library Scan started...");
-    } catch (err) {
+    } catch {
       setError("Failed to scan library");
     } finally {
       setIsScanning(false);

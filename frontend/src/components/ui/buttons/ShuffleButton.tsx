@@ -1,5 +1,5 @@
 import { FaShuffle } from "react-icons/fa6";
-import { usePlayer } from "../../../contexts/PlayerContext";
+import { usePlayer } from "../../../hooks/usePlayer";
 
 export default function ShuffleButton() {
   const { state, dispatch } = usePlayer();

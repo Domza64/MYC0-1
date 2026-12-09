@@ -1,5 +1,25 @@
 import type { Album, Author } from "./data";
 
+export type SongData = {
+  // Data saved to local storage, e.g. for currently playing song or current queue.
+  id: number;
+  title?: string;
+  author?: Author;
+  album?: Album;
+  genres?: string[];
+  year?: number | null;
+  filePath?: string;
+  fileName?: string;
+  folderId?: number | null;
+  duration?: number | null;
+  fileSize?: number;
+  fileFormat?: string;
+  image?: string | null;
+  playCount?: number;
+  lastPlayed?: string | null;
+  rating?: number | null;
+};
+
 export class Song {
   id: number;
   _title: string;
@@ -53,7 +73,7 @@ export class Song {
     return `${this.author.name} - ${this.title}`;
   }
 
-  toJSON(): any {
+  toJSON(): SongData {
     return {
       id: this.id,
       title: this.title,

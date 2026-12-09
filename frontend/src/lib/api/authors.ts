@@ -19,5 +19,5 @@ export const authorsApi = {
    * @example
    * const author = await authorsApi.get(5);
    */
-  get: (id: Number): Promise<Author> => apiRequest<Author>("/authors/" + id),
+  get: (id: number): Promise<Author> => apiRequest<Author>("/authors/" + id),
 };

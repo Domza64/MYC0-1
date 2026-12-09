@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useAuth } from "../contexts/AuthContext";
-import {useNavigate} from "react-router-dom";
+import { useAuth } from "../hooks/useAuth";
+import { useNavigate } from "react-router-dom";
 
 export default function LoginPage() {
   const { login, loading, error, clearError } = useAuth();
@@ -17,7 +17,7 @@ export default function LoginPage() {
 
     const success = await login(username, password);
     if (success) {
-      navigate("/")
+      navigate("/");
     }
   };
 

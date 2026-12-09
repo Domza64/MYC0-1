@@ -10,10 +10,11 @@ Look at official [myco-1.org](https://www.myco-1.org/) website for more info.
 
 **Requirements:** Docker, Node.js, and Java (Maven wrapper is included).
 
-1. **Start infrastructure**
+### Running the app
+
+1. **Setup**
 
    Create `.env` file, at minimum you need 'PROD=dev' in it.
-
 
 2. **Start infrastructure**
 
@@ -47,9 +48,13 @@ Look at official [myco-1.org](https://www.myco-1.org/) website for more info.
 
 > **Important:** Although the frontend runs on port `5173` and the backend on port `8080`, always access the application through port `5000`. Nginx acts as a reverse proxy, routing requests similarly to the future production setup. This is required for session-based authentication to work correctly.
 
+### Running the tests
+
+Just run `./mvnw test`, but before running it make sure that database from docker-compose.yaml is running.
+
 ---
 
-## Running the app
+## Running the app (production)
 
 > Not available yet!
 

@@ -1,5 +1,5 @@
 import { useRef, useEffect } from "react";
-import { usePlayer } from "../../../contexts/PlayerContext";
+import { usePlayer } from "../../../hooks/usePlayer";
 import { FaMusic } from "react-icons/fa";
 import VolumeControll from "./VolumeControlls";
 import SongInfo from "./SongInfo";

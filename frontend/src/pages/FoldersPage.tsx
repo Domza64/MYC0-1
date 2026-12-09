@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import type { Folder } from "../types/folder";
 import FolderCard from "../components/ui/cards/FolderCard";
-import { usePlayer } from "../contexts/PlayerContext";
+import { usePlayer } from "../hooks/usePlayer";
 import Button from "../components/ui/buttons/Button";
 import { FaPlay } from "react-icons/fa6";
 import { MdOutlineQueueMusic, MdPlaylistAdd } from "react-icons/md";
 import AddToPlaylistForm from "../components/ui/modals/AddToPlaylistForm";
-import { useModal } from "../contexts/ModalContext";
+import { useModal } from "../hooks/useModal";
 import { Song } from "../types/Song";
 import { useSongMenuActions } from "../hooks/useSongMenuActions";
 import { songsApi } from "../lib/api/songs";

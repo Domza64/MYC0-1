@@ -7,7 +7,7 @@ import { useSongMenuActions } from "../hooks/useSongMenuActions";
 import Button from "../components/ui/buttons/Button";
 import { FaPlay } from "react-icons/fa";
 import { IoChevronBack } from "react-icons/io5";
-import { usePlayer } from "../contexts/PlayerContext";
+import { usePlayer } from "../hooks/usePlayer";
 import { MdOutlineQueueMusic } from "react-icons/md";
 import SongRow from "../components/ui/cards/SongRow";
 
@@ -55,13 +55,14 @@ export default function AlbumPage() {
 
             <div className="flex flex-wrap gap-2">
               {album.authors.map((author, index) => (
-                  <Link
-                      key={author.id}
-                      to={`/authors/${author.id}`}
-                      className="text-md text-stone-400 hover:text-white transition-colors duration-300"
-                  >
-                    {author.name}{index < album.authors.length - 1 ? "," : ""}
-                  </Link>
+                <Link
+                  key={author.id}
+                  to={`/authors/${author.id}`}
+                  className="text-md text-stone-400 hover:text-white transition-colors duration-300"
+                >
+                  {author.name}
+                  {index < album.authors.length - 1 ? "," : ""}
+                </Link>
               ))}
             </div>
           </div>

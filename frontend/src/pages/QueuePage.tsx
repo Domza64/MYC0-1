@@ -1,8 +1,8 @@
 import { MdClearAll, MdPlaylistAdd } from "react-icons/md";
 import Button from "../components/ui/buttons/Button";
 import AddToPlaylistForm from "../components/ui/modals/AddToPlaylistForm";
-import { useModal } from "../contexts/ModalContext";
-import { usePlayer } from "../contexts/PlayerContext";
+import { useModal } from "../hooks/useModal";
+import { usePlayer } from "../hooks/usePlayer";
 import { useSongMenuActions } from "../hooks/useSongMenuActions";
 import SongRow from "../components/ui/cards/SongRow";
 export default function QueuePage() {

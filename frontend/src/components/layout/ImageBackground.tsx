@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { usePlayer } from "../../contexts/PlayerContext";
+import { usePlayer } from "../../hooks/usePlayer";
 
 export default function ImageBackground() {
   const { state } = usePlayer();

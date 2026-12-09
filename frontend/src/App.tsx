@@ -1,7 +1,7 @@
 import { BrowserRouter } from "react-router-dom";
-import { AuthProvider } from "./contexts/AuthContext";
-import { ModalProvider } from "./contexts/ModalContext";
-import { PlayerProvider } from "./contexts/PlayerContext";
+import { AuthProvider } from "./contexts/AuthProvider";
+import { ModalProvider } from "./contexts/ModalProvider";
+import { PlayerProvider } from "./contexts/PlayerProvider";
 import AppRouter from "./router/AppRouter";
 
 export default function App() {

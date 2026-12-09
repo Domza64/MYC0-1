@@ -11,6 +11,7 @@ export const recommendationsApi = {
    */
   getRecentlyPlayed: (limit: number = 16): Promise<Song[]> =>
     apiRequest<Song[]>(`/songs/history?limit=${limit}`, {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       converter: (data) => data.map((songData: any) => new Song(songData)),
     }),
 };
