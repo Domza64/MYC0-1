@@ -1,5 +1,5 @@
 import { FaBackward, FaStepBackward, FaStepForward } from "react-icons/fa";
-import { usePlayer } from "../../../contexts/PlayerContext";
+import { usePlayer } from "../../../hooks/usePlayer";
 import { FaForward, FaPause, FaPlay } from "react-icons/fa6";
 
 export default function PlaybackControlls({

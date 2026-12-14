@@ -1,4 +1,4 @@
-import { usePlayer } from "../../../contexts/PlayerContext";
+import { usePlayer } from "../../../hooks/usePlayer";
 import { FaVolumeUp, FaVolumeMute, FaVolumeDown } from "react-icons/fa";
 
 export default function VolumeControll() {

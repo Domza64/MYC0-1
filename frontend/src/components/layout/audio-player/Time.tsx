@@ -1,4 +1,4 @@
-import { usePlayer } from "../../../contexts/PlayerContext";
+import { usePlayer } from "../../../hooks/usePlayer";
 import { formatDuration } from "../../../lib/formatters";
 
 export default function Time() {

@@ -3,7 +3,7 @@ import Button from "../buttons/Button";
 import type { Playlist } from "../../../types/data";
 import { playlistsApi } from "../../../lib/api/playlists";
 import type { Song } from "../../../types/Song";
-import { useModal } from "../../../contexts/ModalContext";
+import { useModal } from "../../../hooks/useModal";
 import CreatePlaylistForm from "./CreatePlaylistForm";
 
 interface AddToPlaylistFormProps {
@@ -58,7 +58,7 @@ export default function AddToPlaylistForm({
         songs.map((s) => s.id),
       )
       .then((data) => {
-        if (data.added_count !== 0) {
+        if (data.addedCount !== 0) {
           onSuccess?.();
         }
       })

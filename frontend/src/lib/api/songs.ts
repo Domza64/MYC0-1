@@ -12,22 +12,22 @@ export const songsApi = {
    * const songs = await songsApi.getSongs(0, 10);
    */
   getSongs: (offset: number, limit: number): Promise<Song[]> =>
-    apiRequest<Song[]>(`/songs?offset=${offset}&limit=${limit}`, {
+    apiRequest<Song[]>(`/songs?page=${offset}&size=${limit}`, {
       converter: (data) => data.map((songData) => new Song(songData)),
     }),
 
   /**
    * Rate song.
    * @param {number} songId - Id of a song
-   * @param {number} rate - Rate from 1 - 5
+   * @param {number} rate - Rate from 0 - 5
    * @returns {Promise<void>} - An empty promise :)
    * @exmaple
    * await songsApi.rateSong(1, 2);
    */
   rateSong: (songId: number, rate: number): Promise<void> =>
-    apiRequest<void>(`/songs/${songId}/rating`, {
+    apiRequest<void>(`/songs/rating`, {
       method: "PUT",
-      body: JSON.stringify({ rate: rate }),
+      body: JSON.stringify({ rate: rate, songId: songId }),
     }),
 
   /**

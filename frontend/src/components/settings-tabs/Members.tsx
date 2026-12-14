@@ -5,8 +5,8 @@ import type { User } from "../../types/user";
 import UserModal from "../ui/modals/UserModal";
 import toast from "react-hot-toast";
 import { FiEdit2, FiTrash2 } from "react-icons/fi";
-import { useAuth } from "../../contexts/AuthContext";
-import { useModal } from "../../contexts/ModalContext";
+import { useAuth } from "../../hooks/useAuth";
+import { useModal } from "../../hooks/useModal";
 import DeleteUserModal from "../ui/modals/DeleteUserModal";
 import { useNavigate } from "react-router-dom";
 import { usersApi } from "../../lib/api/users";
@@ -97,7 +97,7 @@ export default function Members() {
                         <div className="flex justify-end space-x-2">
                           <button
                             onClick={() =>
-                              auth.username === member.username
+                              auth?.username === member.username
                                 ? navigate("/profile")
                                 : addModal(
                                     <UserModal
@@ -119,7 +119,7 @@ export default function Members() {
                           >
                             <FiEdit2 className="text-lg" />
                           </button>
-                          {auth.username !== member.username && (
+                          {auth?.username !== member.username && (
                             <button
                               onClick={() =>
                                 addModal(

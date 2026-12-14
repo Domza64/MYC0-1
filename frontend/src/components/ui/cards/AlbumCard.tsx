@@ -6,9 +6,9 @@ export default function AlbumCard({ album }: { album: Album }) {
   return (
     <Link to={`/albums/${album.id}`} className="flex flex-col w-full">
       <div className="w-full aspect-square rounded-2xl overflow-hidden">
-        {album.album_art ? (
+        {album.cover ? (
           <img
-            src={"images/" + album.album_art}
+            src={"images/" + album.cover}
             alt={album.title}
             className="w-full h-full object-cover"
             draggable={false}
@@ -20,9 +20,14 @@ export default function AlbumCard({ album }: { album: Album }) {
         )}
       </div>
       <span className="pl-0.5 pt-1 w-full truncate">{album.title}</span>
-      <span className="pl-0.5 text-sm text-stone-400 truncate">
-        {album.author.name}
-      </span>
+        <span className="pl-0.5 text-sm text-stone-400 truncate">
+            {album.authors.map((author, index) => (
+                <div key={author.id}>
+                    {index > 0 && ", "}
+                    {author.name}
+                </div>
+            ))}
+        </span>
     </Link>
   );
 }

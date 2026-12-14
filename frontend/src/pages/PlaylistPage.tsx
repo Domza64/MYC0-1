@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Playlist } from "../types/data";
 import { useNavigate, useParams } from "react-router-dom";
-import { usePlayer } from "../contexts/PlayerContext";
 import { playlistsApi } from "../lib/api/playlists";
 import Button from "../components/ui/buttons/Button";
 import { FaPlay, FaUser } from "react-icons/fa6";
@@ -9,14 +8,15 @@ import { MdEdit, MdOutlineQueueMusic } from "react-icons/md";
 import { IoChevronBack } from "react-icons/io5";
 import type { Song } from "../types/Song";
 import { FaRegTrashAlt, FaSave } from "react-icons/fa";
-import { useModal } from "../contexts/ModalContext";
 import DeletePlaylistModal from "../components/ui/modals/DeletePlaylistModal";
 import { useSongMenuActions } from "../hooks/useSongMenuActions";
 import { BsPeopleFill } from "react-icons/bs";
-import { useAuth } from "../contexts/AuthContext";
 import { ImCancelCircle } from "react-icons/im";
 import { formatSmartDate } from "../lib/formatters";
 import SongRow from "../components/ui/cards/SongRow";
+import { useAuth } from "../hooks/useAuth";
+import { usePlayer } from "../hooks/usePlayer";
+import { useModal } from "../hooks/useModal";
 
 export default function PlaylistsPage() {
   const [playlist, setPlaylist] = useState<Playlist>();
@@ -82,7 +82,7 @@ export default function PlaylistsPage() {
 
       // replace optimistic values with server values
       setPlaylist(updated);
-    } catch (err) {
+    } catch {
       // rollback on failure
       setPlaylist(previous);
       alert("Failed to update playlist.");

@@ -1,0 +1,15 @@
+logging:
+  level:
+    org.myco_1.player: DEBUG
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/myco_db
+    username: ${DATABASE_USER:user}
+    password: ${DATABASE_PASSWORD:password}
+
+app:
+  music:
+    directory: "./music"
+  data:
+    directory: "./data"

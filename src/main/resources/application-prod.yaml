@@ -1,0 +1,5 @@
+app:
+  music:
+    directory: "/app/music"
+  data:
+    directory: "/app/data"

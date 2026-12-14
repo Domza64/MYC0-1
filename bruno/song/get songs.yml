@@ -1,0 +1,23 @@
+info:
+  name: get songs
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{host}}/api/songs?size=1&page=0"
+  params:
+    - name: size
+      value: "1"
+      type: query
+    - name: page
+      value: "0"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

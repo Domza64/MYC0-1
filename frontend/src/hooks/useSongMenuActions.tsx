@@ -1,5 +1,5 @@
-import { useModal } from "../contexts/ModalContext";
-import { usePlayer } from "../contexts/PlayerContext";
+import { useModal } from "../hooks/useModal";
+import { usePlayer } from "../hooks/usePlayer";
 import AddToPlaylistForm from "../components/ui/modals/AddToPlaylistForm";
 import type { Song } from "../types/Song";
 import type { MenuAction } from "../components/ui/cards/SongDropdownMenu";
