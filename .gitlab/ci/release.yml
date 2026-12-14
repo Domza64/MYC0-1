@@ -1,0 +1,208 @@
+release:frontend:
+  stage: build
+  image: node:22
+
+  rules:
+    - if: '$CI_COMMIT_TAG'
+
+  cache:
+    key:
+      files:
+        - frontend/package-lock.json
+    paths:
+      - frontend/.npm/
+
+  script:
+    - cd frontend
+    - npm ci --cache .npm --prefer-offline
+    - npm run build
+
+  artifacts:
+    paths:
+      - frontend/dist/
+    expire_in: 1 day
+
+release:image:
+  stage: build
+  image: maven:3.9-eclipse-temurin-25
+
+  rules:
+    - if: '$CI_COMMIT_TAG'
+
+  needs:
+    - job: release:frontend
+      artifacts: true
+
+  cache:
+    key: maven-dependencies
+    paths:
+      - .m2/repository/
+
+  script:
+    - chmod +x mvnw
+
+    - echo "Building release ${CI_COMMIT_TAG}..."
+
+    - >
+      ./mvnw -B
+      -Dmaven.repo.local=.m2/repository
+      -Drevision=${CI_COMMIT_TAG}
+      -Dimage=${DOCKER_IMAGE}:${CI_COMMIT_TAG}
+      clean compile jib:buildTar
+
+  artifacts:
+    paths:
+      - target/jib-image.tar
+    expire_in: 1 day
+
+release:smoke:
+  stage: smoke
+  image: docker:27.5.1-cli
+
+  services:
+    - name: docker:27.5.1-dind
+      alias: docker
+
+  variables:
+    DOCKER_HOST: tcp://docker:2376
+    DOCKER_TLS_CERTDIR: "/certs"
+
+    DATABASE_NAME: myco_db
+    DATABASE_USER: user
+    DATABASE_PASSWORD: password
+
+  rules:
+    - if: '$CI_COMMIT_TAG'
+
+  needs:
+    - job: release:image
+      artifacts: true
+
+  script:
+    # Load image built by Jib
+    - echo "Loading Docker image..."
+    - docker load -i target/jib-image.tar
+
+    # Create Docker network
+    - docker network create smoke-test
+
+    # Start PostgreSQL
+    - echo "Starting PostgreSQL..."
+    - |
+      docker run -d \
+        --name postgres \
+        --network smoke-test \
+        -e POSTGRES_DB="${DATABASE_NAME}" \
+        -e POSTGRES_USER="${DATABASE_USER}" \
+        -e POSTGRES_PASSWORD="${DATABASE_PASSWORD}" \
+        postgres:18.6
+
+    # Wait for PostgreSQL
+    - echo "Waiting for PostgreSQL..."
+    - |
+      for i in $(seq 1 30); do
+        if docker exec postgres pg_isready \
+          -U "${DATABASE_USER}" \
+          -d "${DATABASE_NAME}"; then
+          break
+        fi
+
+        if [ "$i" -eq 30 ]; then
+          echo "PostgreSQL failed to start!"
+          exit 1
+        fi
+
+        sleep 2
+      done
+
+    # Start application
+    - echo "Starting application..."
+    - |
+      docker run -d \
+        --name app \
+        --network smoke-test \
+        -p 8080:8080 \
+        -e DATABASE_URL="jdbc:postgresql://postgres:5432/${DATABASE_NAME}" \
+        -e DATABASE_USER="${DATABASE_USER}" \
+        -e DATABASE_PASSWORD="${DATABASE_PASSWORD}" \
+        -e PROFILE=prod \
+        "${DOCKER_IMAGE}:${CI_COMMIT_TAG}"
+
+    # Check application and database health
+    - echo "Waiting for application health..."
+    - |
+      docker run --rm \
+        --network smoke-test \
+        --entrypoint sh \
+        curlimages/curl:8.12.1 \
+        -c '
+          for i in $(seq 1 60); do
+
+            echo "Health check attempt $i..."
+
+            if curl -fsS http://app:8080/actuator/health > /dev/null &&
+               curl -fsS http://app:8080/actuator/health/db > /dev/null; then
+
+              echo "Application health: OK"
+              echo "Database health: OK"
+              echo "Smoke test passed!"
+
+              exit 0
+            fi
+
+            sleep 2
+          done
+
+          echo "Smoke test failed!"
+          exit 1
+        '
+
+  after_script:
+    - docker logs app || true
+    - docker logs postgres || true
+    - docker rm -f app postgres || true
+    - docker network rm smoke-test || true
+
+release:publish:
+  stage: publish
+  image: docker:27.5.1-cli
+
+  services:
+    - name: docker:27.5.1-dind
+      alias: docker
+
+  variables:
+    DOCKER_HOST: tcp://docker:2376
+    DOCKER_TLS_CERTDIR: "/certs"
+
+  rules:
+    - if: '$CI_COMMIT_TAG'
+
+  needs:
+    - job: release:image
+      artifacts: true
+    - job: release:smoke
+
+  script:
+    # Load exact image that passed smoke tests
+    - docker load -i target/jib-image.tar
+
+    # Login to Docker Hub
+    - echo "$DOCKERHUB_TOKEN" |
+      docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+
+    # Push versioned image
+    - echo "Publishing ${CI_COMMIT_TAG}..."
+    - docker push "${DOCKER_IMAGE}:${CI_COMMIT_TAG}"
+
+    # Tag and push latest
+    - docker tag
+      "${DOCKER_IMAGE}:${CI_COMMIT_TAG}"
+      "${DOCKER_IMAGE}:latest"
+
+    - docker push "${DOCKER_IMAGE}:latest"
+
+    - echo "Release published successfully!"
+
+  after_script:
+    - docker logout || true

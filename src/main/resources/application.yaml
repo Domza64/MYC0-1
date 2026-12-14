@@ -16,3 +16,11 @@ spring:
     url: ${DATABASE_URL}
     username: ${DATABASE_USER}
     password: ${DATABASE_PASSWORD}
+    hikari:
+      connection-timeout: 3000
+
+management:
+  endpoint:
+    health:
+      show-components: always
+      show-details: never
