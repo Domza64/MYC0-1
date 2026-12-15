@@ -6,8 +6,8 @@ import org.springframework.data.jpa.repository.Query;
 
 import java.util.Optional;
 
-public interface SongScanRepository extends JpaRepository<SongScanEntity, Long> {
-    Optional<SongScanEntity> findByStatus(SongScanStatus status);
+public interface SongScanRepository extends JpaRepository<SongScanJobEntity, Long> {
+    Optional<SongScanJobEntity> findByStatus(SongScanStatus status);
 
     @Modifying
     @Query(value = """

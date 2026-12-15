@@ -5,17 +5,14 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.jspecify.annotations.Nullable;
-import org.myco_1.player.feature.songscan.dto.SongInfo;
 
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Table(name = "song_scan")
 @Getter
 @NoArgsConstructor
-public class SongScanEntity {
+public class SongScanJobEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -32,7 +29,7 @@ public class SongScanEntity {
     @Setter
     private Instant finishedAt;
 
-    public SongScanEntity(SongScanStatus status, Instant startedAt) {
+    public SongScanJobEntity(SongScanStatus status, Instant startedAt) {
         this.status = status;
         this.startedAt = startedAt;
     }

@@ -8,17 +8,13 @@ import org.apache.tika.metadata.XMPDM;
 import org.apache.tika.parser.AutoDetectParser;
 import org.apache.tika.sax.BodyContentHandler;
 import org.jspecify.annotations.Nullable;
-import org.myco_1.player.feature.song.entity.SongEntity;
-import org.myco_1.player.feature.songscan.async.dto.SongParserResult;
-import org.myco_1.player.feature.songscan.dto.SongInfo;
+import org.myco_1.player.feature.songscan.async.dto.ParsedSongData;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
 @Slf4j
 @Service
@@ -29,8 +25,8 @@ public class SongParserService {
         this.parser = new AutoDetectParser();
     }
 
-    public final SongParserResult parse(File file, Instant importStartedAt, String relativePath) {
-        SongInfo songInfo = null;
+    public final ParsedSongData parse(File file) {
+        ParsedSongData parsedSongData = new ParsedSongData(file);
         List<byte[]> images = new ArrayList<>();
 
         try {
@@ -45,55 +41,43 @@ public class SongParserService {
                 );
             }
 
-            songInfo = mapMetadataToSongInfo(metadata);
+            extractAndPopulateMetadata(metadata, parsedSongData);
 
         } catch (Exception e) {
             log.warn("Unable to parse file: {}", file, e);
         }
 
-        SongEntity songEntity = createSongEntity(file, importStartedAt, relativePath, songInfo);
-        byte[] image = null;
         if (!images.isEmpty()) {
-            image = images.getFirst();
+            images.getFirst(); // TODO: save to some tmp dir and return that path
+            // parsedSongData.setImagePath(tmpPath);
         }
-        return new SongParserResult(
-                songEntity,
-                Optional.ofNullable(image),
-                Optional.empty(),
-                Optional.empty()
-        );
+
+        return parsedSongData;
     }
 
-    public SongInfo mapMetadataToSongInfo(Metadata metadata) {
-        String title = metadata.get(TikaCoreProperties.TITLE);
-
-        List<String> authors = getValues(
-                metadata, XMPDM.ARTIST.getName()
+    private void extractAndPopulateMetadata(Metadata metadata, ParsedSongData parsedSongData) {
+        parsedSongData.setTitle(
+                metadata.get(TikaCoreProperties.TITLE)
         );
 
-        List<String> albums = getValues(
-                metadata, XMPDM.ALBUM.getName()
+        parsedSongData.getAuthors().addAll(
+                getValues(metadata, XMPDM.ARTIST.getName())
         );
 
-        List<String> genres = getValues(
-                metadata, XMPDM.GENRE.getName()
+        parsedSongData.getAlbums().addAll(
+                getValues(metadata, XMPDM.ALBUM.getName())
         );
 
-        Integer duration = parseInteger(
-                metadata.get(XMPDM.DURATION)
+        parsedSongData.getGenres().addAll(
+                getValues(metadata, XMPDM.GENRE.getName())
         );
 
-        Integer year = parseInteger(
-                metadata.get(XMPDM.RELEASE_DATE)
+        parsedSongData.setYear(
+                parseInteger(metadata.get(XMPDM.RELEASE_DATE))
         );
 
-        return new SongInfo(
-                title,
-                genres,
-                year,
-                duration,
-                authors,
-                albums
+        parsedSongData.setDuration(
+                parseInteger(metadata.get(XMPDM.DURATION))
         );
     }
 
@@ -104,7 +88,7 @@ public class SongParserService {
                 .toList();
     }
 
-    private Integer parseInteger(String value) {
+    private @Nullable Integer parseInteger(String value) {
         if (value == null || value.isBlank()) {
             return null;
         }
@@ -114,17 +98,5 @@ public class SongParserService {
         } catch (NumberFormatException e) {
             return null;
         }
-    }
-
-    private SongEntity createSongEntity(File file, Instant createdAt, String relativePath, @Nullable SongInfo songInfo) {
-        return new SongEntity(
-                relativePath,
-                file.getName(),
-                file.length(),
-                createdAt,
-                null,
-                null,
-                songInfo
-        );
     }
 }

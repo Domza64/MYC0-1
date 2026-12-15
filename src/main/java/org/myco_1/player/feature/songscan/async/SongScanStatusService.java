@@ -1,7 +1,7 @@
 package org.myco_1.player.feature.songscan.async;
 
 import lombok.RequiredArgsConstructor;
-import org.myco_1.player.feature.songscan.SongScanEntity;
+import org.myco_1.player.feature.songscan.SongScanJobEntity;
 import org.myco_1.player.feature.songscan.SongScanRepository;
 import org.myco_1.player.feature.songscan.SongScanStatus;
 import org.springframework.stereotype.Service;
@@ -16,9 +16,9 @@ public class SongScanStatusService {
     private final SongScanRepository repository;
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
-    public SongScanEntity start(Instant now) {
+    public SongScanJobEntity start(Instant now) {
         return repository.save(
-                new SongScanEntity(SongScanStatus.IN_PROGRESS, now)
+                new SongScanJobEntity(SongScanStatus.IN_PROGRESS, now)
         );
     }
 

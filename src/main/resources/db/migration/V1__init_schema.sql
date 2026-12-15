@@ -5,7 +5,10 @@ CREATE TABLE folders
 (
     id        BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name      TEXT NOT NULL,
+    path      TEXT NOT NULL,
     parent_id BIGINT DEFAULT NULL,
+
+    CONSTRAINT uk_folder_path UNIQUE (path),
 
     CONSTRAINT fk_parent_folder
         FOREIGN KEY (parent_id)
